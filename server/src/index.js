@@ -319,5 +319,5 @@ app.patch('/api/service-requests/:id', auth, allow('admin'), async (req, res, ne
 });
 
 app.use('/api', (error, _req, res, _next) => { console.error(error); res.status(500).json({ error: 'Unexpected server error' }); });
-app.listen(process.env.PORT || 4000, () => { console.log(`SkyFlow API listening on ${process.env.PORT || 4000}`); if (!supabaseConfigured && !demoMode) console.warn('Supabase is not configured; authentication and persistent production workflows are disabled.'); });
+if (!process.env.VERCEL) app.listen(process.env.PORT || 4000, () => { console.log(`SkyFlow API listening on ${process.env.PORT || 4000}`); if (!supabaseConfigured && !demoMode) console.warn('Supabase is not configured; authentication and persistent production workflows are disabled.'); });
 export default app;
